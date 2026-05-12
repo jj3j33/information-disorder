@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>資訊識讀模擬器 | 探索資訊失序</title>
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🔍</text></svg>">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&family=Noto+Sans+TC:wght@300;400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="dark-theme">
+    <div id="app">
+        <!-- Header -->
+        <header class="glass-header">
+            <div class="header-content">
+                <div class="logo">
+                    <span class="icon">🔍</span>
+                    <span>InfoDisorder</span>
+                </div>
+                <nav id="main-nav">
+                    <button id="btn-learning" class="nav-btn">🎓 學習模式</button>
+                    <a href="prevention.html" id="link-prevention" class="nav-btn">🛡️ 防範原則</a>
+                    <button id="btn-admin" class="nav-btn">⚙️ 設定</button>
+                </nav>
+            </div>
+        </header>
+
+        <!-- Main Content -->
+        <main>
+            <!-- Information Wall Section -->
+            <section id="wall-section" class="feed-section">
+                <div id="post-wall" class="card-wall">
+                    <!-- Cards will be displayed as a wall here -->
+                </div>
+            </section>
+
+            <!-- Learning Mode Section -->
+            <section id="learning-section" class="learning-section hidden">
+                <div class="learning-container">
+                    <h2>概念辨析：資訊失序的三大類型</h2>
+                    <p class="instruction">請將下方的標籤拖曳到正確的圈圈位置中：</p>
+                    
+                    <div class="venn-diagram">
+                        <div id="drop-error" class="circle left-circle">
+                            <span>有錯誤</span>
+                        </div>
+                        <div id="drop-both" class="intersection">
+                            <!-- Intersection area -->
+                        </div>
+                        <div id="drop-malice" class="circle right-circle">
+                            <span>有惡意</span>
+                        </div>
+                    </div>
+
+                    <div class="draggable-zone">
+                        <div id="drag-mis" class="drag-item" draggable="true" data-type="misinformation">錯誤資訊</div>
+                        <div id="drag-dis" class="drag-item" draggable="true" data-type="disinformation">不實資訊</div>
+                        <div id="drag-mal" class="drag-item" draggable="true" data-type="malinformation">惡意資訊</div>
+                    </div>
+
+                    <div id="learning-feedback" class="learning-feedback hidden">
+                        <p id="learning-feedback-text"></p>
+                        <button id="btn-reset-learning" class="btn-secondary" style="margin-top: 1rem;">重來一次</button>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <!-- Classification Modal -->
+        <div id="modal-overlay" class="modal-overlay hidden">
+            <div class="modal-card glass-card">
+                <button id="close-modal" class="close-btn">&times;</button>
+                <div id="modal-post-preview" class="post-preview"></div>
+                
+                <div class="classification-ui">
+                    <h2>這則貼文屬於哪種「資訊失序」？</h2>
+                    <div class="options-container">
+                        <button class="opt-btn" data-type="misinformation">
+                            <span class="opt-title">錯誤資訊 (Mis-info)</span>
+                            <span class="opt-desc">無意散播的錯誤訊息</span>
+                        </button>
+                        <button class="opt-btn" data-type="disinformation">
+                            <span class="opt-title">不實資訊 (Dis-info)</span>
+                            <span class="opt-desc">刻意捏造、意圖誤導</span>
+                        </button>
+                        <button class="opt-btn" data-type="malinformation">
+                            <span class="opt-title">惡意資訊 (Mal-info)</span>
+                            <span class="opt-desc">基於事實但意圖傷人</span>
+                        </button>
+                    </div>
+                    <div id="feedback-area" class="feedback-area hidden">
+                        <div id="feedback-status" class="status-badge"></div>
+                        <p id="feedback-text"></p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Admin / Editor Panel -->
+        <div id="admin-panel" class="admin-panel hidden">
+            <div class="admin-content glass-card">
+                <div class="admin-header">
+                    <h2>內容管理員</h2>
+                    <button id="close-admin" class="btn-icon">&times;</button>
+                </div>
+                <div class="admin-body">
+                    <p>在此修改 JSON 資料來更新貼文內容與分類：</p>
+                    <textarea id="json-editor" spellcheck="false"></textarea>
+                    <div class="admin-actions">
+                        <button id="save-json" class="btn-primary">儲存並更新</button>
+                        <button id="reset-json" class="btn-secondary">還原預設</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Toast Notifications -->
+        <div id="toast-container"></div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
